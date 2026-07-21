@@ -1,10 +1,10 @@
 # SSH-Hardening-Key-Based-Authentication-
 
-#Objective
+##Objective
 
 Replace password-based SSH access with public key authentication and eliminate direct remote root access. This significantly reduces the risk of brute-force attacks while following Linux administration best practices.
 
-#Generate an Ed25519 SSH key (Windows)
+##Generate an Ed25519 SSH key (Windows)
 
 Verify whether an SSH key already exists:
 
@@ -24,7 +24,7 @@ This generates:
 
 id_ed25519
 id_ed25519.pub
-#Configure the Linux account
+##Configure the Linux account
 
 Create a home directory for the existing Linux account:
 
@@ -66,7 +66,7 @@ chmod 600 ~/.ssh/authorized_keys
 Verify:
 
 ls -la ~/.ssh
-#Test key authentication
+##Test key authentication
 
 From Windows:
 
@@ -77,7 +77,7 @@ Expected behavior:
 Prompt for the SSH key passphrase
 Login succeeds
 Linux account password is not requested
-#Disable direct root SSH login
+##Disable direct root SSH login
 
 Back up the SSH configuration:
 
@@ -105,7 +105,7 @@ Confirm:
 
 ssh Jordan@server succeeds
 ssh root@server is denied
-#Disable SSH password authentication
+##Disable SSH password authentication
 
 Edit:
 
@@ -132,7 +132,7 @@ Expected behavior:
 Prompt only for the SSH key passphrase.
 Successful login using the private key.
 Password authentication is no longer available.
-#Final Result
+##Final Result
 
 The server now enforces:
 
