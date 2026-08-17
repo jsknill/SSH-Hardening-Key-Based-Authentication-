@@ -1,5 +1,5 @@
 # SSH-Hardening-Key-Based-Authentication-
-
+All usernames have been replaced with "User x" IP's are just examples of the actual IP
 # Objective
 
 Replace password-based SSH access with public key authentication and eliminate direct remote root access. This significantly reduces the risk of brute-force attacks while following Linux administration best practices.
@@ -12,7 +12,7 @@ dir %USERPROFILE%\.ssh
 
 Generate a new Ed25519 key pair:
 
-ssh-keygen -t ed25519 -a 100 -C "Jordan-OMV"
+ssh-keygen -t ed25519 -a 100 -C User x-OMV"
 
 Accept the default location:
 
@@ -30,22 +30,22 @@ id_ed25519.pub
 
 Create a home directory for the existing Linux account:
 
-sudo mkdir -p /home/Jordan
-sudo chown Jordan:users /home/Jordan
-sudo chmod 750 /home/Jordan
+sudo mkdir -p /home/User x
+sudo chown Jordan:users /home/User x
+sudo chmod 750 /home/User x
 
 Change the login shell:
 
-sudo usermod -s /bin/bash Jordan
+sudo usermod -s /bin/bash User x
 
 Grant SSH and administrative privileges:
 
-sudo usermod -aG _ssh,sudo Jordan
+sudo usermod -aG _ssh,sudo User x
 
 Verify:
 
-id Jordan
-getent passwd Jordan
+id User x
+getent passwd User x
 # Install the public key
 
 Create the SSH directory:
@@ -72,7 +72,7 @@ ls -la ~/.ssh
 
 From Windows:
 
-ssh Jordan@192.168.0.2
+ssh User x@192.168.x.x
 
 Expected behavior:
 
@@ -105,7 +105,7 @@ sudo systemctl status ssh --no-pager
 
 Confirm:
 
-ssh Jordan@server succeeds
+ssh User x@server succeeds
 ssh root@server is denied
 # Disable SSH password authentication
 
@@ -127,7 +127,7 @@ sudo systemctl restart ssh
 
 Verify:
 
-ssh Jordan@192.168.0.2
+ssh User x@192.168.x.x
 
 Expected behavior:
 
